@@ -26,3 +26,6 @@ streamlit>=1.39.0
 # Testing & Utilities
 pytest>=8.3.0
 fpdf2>=2.8.0
+
+# faiss
+faiss-cpu>=1.16.1

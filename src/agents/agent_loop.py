@@ -54,7 +54,7 @@ def run_agent(question: str, max_steps: int = 4) -> str:
         system_instruction=SYSTEM_PROMPT,
         tools=[web_search],
         automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
-        temperature=0.0,
+        temperature=0.7,
     )
 
     for step in range(max_steps):
