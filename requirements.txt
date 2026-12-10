@@ -17,7 +17,7 @@ pypdf>=5.0.0
 pandas>=2.2.0
 
 # Web Search Tools (Free / Open-Source)
-duckduckgo-search>=6.3.0
+ddgs>=6.3.0
 arxiv>=2.1.3
 
 # UI
