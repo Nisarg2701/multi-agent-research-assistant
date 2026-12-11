@@ -129,7 +129,7 @@ def answer_question(
     if not api_key:
         raise RuntimeError("GEMINI_API_KEY is not set in environment or .env.")
 
-    resolved_model = model_name or os.getenv("GEMINI_MAIN_MODEL", "gemini-3.5-flash-lite")
+    resolved_model = model_name or os.getenv("GEMINI_MAIN_MODEL")
     resolved_system = system_prompt or load_system_prompt()
 
     docs = vectorstore.similarity_search(question, k=k)
