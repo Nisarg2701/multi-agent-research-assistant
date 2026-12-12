@@ -1,32 +1,60 @@
 # Multi-Agent Research Assistant
 
-A stateful multi-agent research assistant built with **LangGraph**, **LangChain**, **Gemini API (Free Tier)**, **DuckDuckGo + arXiv**, **Chroma**, and **Streamlit**.
+Answers questions from your PDFs and the web, with citations. Built with LangGraph, Gemini, FAISS and DuckDuckGo.
 
-## Architecture (Planned)
+## How it works
 
-1. **Router / Planner** (`gemini-2.5-flash-lite`, `temperature=0`, JSON structured output)
-2. **Web Search Agent** (DuckDuckGo + arXiv with URL citations & context trimming)
-3. **RAG / Docs Agent** (Chroma vector store over PDFs/CSVs with citations & strict refusal)
-4. **Critic / Verifier** (LLM-as-judge with max 2 retries)
-5. **Memory** (Conversation history + rolling summary)
+```
+router -> rag and/or web (as needed) -> answer
+```
 
-## Setup
+1. **Router** picks the sources the question needs: documents, web, both or neither.
+2. **RAG** finds the closest chunks in the PDFs. **Web** searches DuckDuckGo.
+3. **Answer** replies using only that evidence, and cites it.
 
-```bash
+A **critic** node that checks the answer and retries (at most twice) is written but not wired in yet.
+
+## Layout
+
+```
+src/
+  config.py       settings, model names, file paths
+  llm.py          the model provider; change this to swap providers
+  prompts/        one text file per model role
+  graph/
+    graph.py      wiring and entry point
+    state.py      data shared between nodes
+    schemas.py    source names and model output shapes
+    nodes/        one file per step
+    sources/      document index and web search
+data/             PDFs and the saved index
+```
+
+A new step goes in `graph/nodes/`; a new evidence source goes in `graph/sources/`.
+
+## Setup (Windows PowerShell)
+
+```powershell
 python -m venv .venv
-# Windows PowerShell:
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-cp .env.example .env
-# Add your GOOGLE_API_KEY to .env
+Copy-Item .env.example .env
 ```
+
+Fill in `.env`, then run from the project root:
+
+```powershell
+python -m src.graph.graph "What is the role of the router agent in the project brief?"
+```
+
+Run it with `-m` as shown; running the file directly breaks the `src.` imports.
+
+The index in `data/faiss_rag_index/` is built on the first run. Delete that folder after changing the PDFs (listed in `src/config.py`) or the embedding model.
 
 ## Roadmap
 
-- [x] Project scaffold, `.env.example`, `.gitignore`, Git init
-- [ ] Step 1: Plain-Python agent loop (~50 lines) with DuckDuckGo search
-- [ ] Step 2: Standalone RAG pipeline over 1 PDF
-- [ ] Step 3: LangGraph multi-agent graph (Router + Web + RAG)
-- [ ] Step 4: Critic retry loop (max 2) + Memory summarization
-- [ ] Step 5: Streamlit UI (file upload + agent trace view)
-- [ ] Step 6: Experiments, prompt injection test, and final README
+- [x] Agent loop and standalone RAG experiments (see git history)
+- [x] LangGraph graph: router, RAG, web and answer
+- [ ] Critic retry loop, then memory
+- [ ] Streamlit UI with file upload and trace view
+- [ ] Experiments and prompt injection test

@@ -1,7 +1,7 @@
 # Environment & Secrets
 .env
 .env.local
-.env.example
+
 
 # Python
 __pycache__/
@@ -23,8 +23,7 @@ build/
 .ruff_cache/
 
 # Vector Store & Local Data
-chroma_db/
-*.sqlite3
+data/faiss_rag_index/
 
 # IDE & OS
 .vscode/

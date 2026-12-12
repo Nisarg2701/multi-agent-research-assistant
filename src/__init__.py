@@ -1,1 +1,1 @@
-"""Multi-Agent Research Assistant package."""
+"""Multi-Agent Research Assistant."""
