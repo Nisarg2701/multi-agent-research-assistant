@@ -1,9 +1,11 @@
+from src.graph.web_search import search_web
 from src.graph.tools import Tools
 from langgraph.graph import StateGraph, START, END
 from src.graph.state import ResearchState
 from src.graph.nodes import router_node, dispatch
 from src.graph.retrieval import retrieve, load_or_build_index 
 import time
+from src.graph.answer import answer_node
 
 def make_rag_node(vectorstore):
     def rag_node(state: ResearchState) -> dict:
@@ -17,18 +19,21 @@ def make_rag_node(vectorstore):
         }
     return rag_node
 
-def web_node(state: ResearchState) -> dict:
-    return {
-        "web_data": [{"text": "fake chunk", "url": "fake url"}],
-        "pending": state["pending"][1:],
-        "steps": [{"node": Tools.WEB.value}]
-    }
 
-def answer_node(state: ResearchState) -> dict:
-    return{
-        "answer": f"answered using {len(state.get("rag_data", []))} rag + {len(state.get("web_data", []))} web results",
-        "steps": [{"node": "answer"}]
+def web_node(state: ResearchState) -> dict:
+    start = time.perf_counter()
+    web_data, error = [], None
+    try:
+        web_data = search_web(state["question"])
+    except Exception as e:
+        error = f"web search failed: {e}"
+    latency_ms = round((time.perf_counter() - start) * 1000)
+    return {
+        "web_data": web_data,
+        "pending": state["pending"][1:],
+        "steps": [{"node": Tools.WEB.value, "results": len(web_data), "latency_ms": latency_ms, "error": error}],
     }
+   
 
 def build_graph():
     vectorstore = load_or_build_index()
@@ -44,13 +49,4 @@ def build_graph():
     graph.add_edge(START, "router")
     graph.add_edge("answer", END)
     return graph.compile()
-
-if __name__ == "__main__":
-    app = build_graph()
-    for q in ["What is 4 + 4?",
-              "Who won the most recent Nobel Prize in Physics?",
-              "What is the role of the router agent in the project brief?",
-              "According to the uploaded paper, what's the method, and has anyone published a follow-up since?"]:
-        result = app.invoke({"question": q})
-        print(q, "->", result["steps"], "\n", result["answer"])
     
