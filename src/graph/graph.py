@@ -1,6 +1,6 @@
 """Wiring only: which nodes exist and how they connect.
 
-router -> rag/web -> answer -> critic -> END (or retry)
+reset -> rewrite -> router -> rag/web -> answer -> critic -> remember -> END (or retry)
 
 Run it through src/app.py.
 """
@@ -10,10 +10,14 @@ from src.graph.nodes.answer import answer_node
 from src.graph.nodes.rag import make_rag_node
 from src.graph.nodes.router import router_node
 from src.graph.nodes.web import web_node
+from src.graph.nodes.reset import reset_node
+from src.graph.nodes.critic import critic_node
 from src.graph.schemas import Source
 from src.graph.sources.documents import load_or_build_index
 from src.graph.state import ResearchState
-from src.graph.nodes.critic import critic_node
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+from src.graph.nodes.memory import remember_node, rewrite_node
 
 
 def next_step(state: ResearchState) -> str:
@@ -22,7 +26,8 @@ def next_step(state: ResearchState) -> str:
     return pending[0].value if pending else "answer"
 
 def after_critic(state: ResearchState):
-    return END if state["is_final"] else next_step(state)
+    """Save the turn once the answer is final, else run the retry."""
+    return "remember" if state["is_final"] else next_step(state)
 
 
 def build_graph():
@@ -31,14 +36,23 @@ def build_graph():
     targets = [Source.RAG.value, Source.WEB.value, "answer"]
 
     graph = StateGraph(ResearchState)
+    graph.add_node("reset", reset_node)
+    graph.add_node("rewrite", rewrite_node)
     graph.add_node("router", router_node)
     graph.add_node(Source.RAG.value, make_rag_node(index))
     graph.add_node(Source.WEB.value, web_node)
     graph.add_node("answer", answer_node)
     graph.add_node("critic", critic_node)
-    graph.add_edge(START, "router")
+    graph.add_node("remember", remember_node)
+
+    graph.add_edge(START, "reset")
+    graph.add_edge("reset", "rewrite")
+    graph.add_edge("rewrite", "router")
     for node in ("router", Source.RAG.value, Source.WEB.value):
         graph.add_conditional_edges(node, next_step, targets)
     graph.add_edge("answer", "critic")
-    graph.add_conditional_edges("critic", after_critic, targets + [END])
-    return graph.compile()
+    graph.add_conditional_edges("critic", after_critic, targets + ["remember"])
+    graph.add_edge("remember", END)
+
+    serde = JsonPlusSerializer(allowed_msgpack_modules=[("src.graph.schemas", "Source")])
+    return graph.compile(checkpointer=InMemorySaver(serde=serde))

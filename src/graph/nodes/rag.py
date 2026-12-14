@@ -17,7 +17,12 @@ def make_rag_node(index):
         return {
             "document_chunks": chunks,
             "pending_sources": state["pending_sources"][1:],
-            "trace": [{"node": Source.RAG.value, "chunks": len(chunks), "latency_ms": latency_ms}],
+            "trace": [{
+                "node": Source.RAG.value, 
+                "query": query,
+                "chunks": len(chunks), 
+                "latency_ms": latency_ms
+            }],
         }
 
     return rag_node

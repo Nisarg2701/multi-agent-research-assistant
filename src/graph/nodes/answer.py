@@ -5,6 +5,7 @@ from src import config
 from src.graph.schemas import Source
 from src.graph.state import ResearchState
 from src.llm import generate
+from src.graph.nodes.memory import format_history
 
 
 def build_evidence_prompt(state: ResearchState) -> str:
@@ -50,6 +51,8 @@ def answer_node(state: ResearchState) -> dict:
     prompt = build_evidence_prompt(state)
     if state.get("retries"):
         prompt += f"\n\nReviewer feedback: {state['retries'][-1]['reason']}"
+    if state.get("history"):
+        prompt += "\n\n" + format_history(state["history"])
     try:
         answer, tokens = generate(config.ANSWER_MODEL, system_prompt, prompt)
     except Exception as e:

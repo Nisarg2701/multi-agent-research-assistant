@@ -32,3 +32,6 @@ class ResearchState(TypedDict):
 
     # One entry per node run, for debugging and the UI
     trace: Annotated[list[dict], operator.add]
+
+    original_question: str         # what the user typed
+    history: list[dict]            # {"question", "answer"}, kept across questions

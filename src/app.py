@@ -6,7 +6,7 @@
 Run from the project root.
 """
 import sys
-
+from uuid import uuid4
 from src.graph.graph import build_graph
 
 # (question, sources the router should pick)
@@ -19,9 +19,10 @@ TEST_CASES = [
 ]
 
 
-def ask(app, question: str) -> dict:
+def ask(app, question: str, thread_id: str) -> dict:
     """Run one question and print what every node did, then the answer."""
-    result = app.invoke({"question": question})
+    config = {"configurable": {"thread_id": thread_id}}
+    result = app.invoke({"question": question}, config)
     print(f"\n=== {question}")
     for entry in result["trace"]:
         print("  ", entry)
@@ -33,7 +34,7 @@ def run_tests(app) -> int:
     """Run all test questions and return how many went wrong."""
     failures = []
     for question, expected in TEST_CASES:
-        result = ask(app, question)
+        result = ask(app, question, str(uuid4()))
         chosen = [source.value for source in result["sources_needed"]]
         # A failed web search is reported, but it is not a code failure.
         errors = [e["error"] for e in result["trace"] if e.get("error") and e["node"] != "web"]
@@ -53,7 +54,11 @@ if __name__ == "__main__":
     # Windows consoles can't print some characters found in web results.
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     graph_app = build_graph()
-    if len(sys.argv) > 1:
-        ask(graph_app, " ".join(sys.argv[1:]))
+    if sys.argv[1:] == ["--chat"]:
+        thread_id = str(uuid4())  # one id for the whole chat
+        while question := input("\nYou (Enter to quit): ").strip():
+            ask(graph_app, question, thread_id)
+    elif len(sys.argv) > 1:
+        ask(graph_app, " ".join(sys.argv[1:]), str(uuid4()))
     else:
         sys.exit(1 if run_tests(graph_app) else 0)

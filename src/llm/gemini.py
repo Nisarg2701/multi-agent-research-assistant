@@ -24,7 +24,8 @@ if _missing:
 @lru_cache(maxsize=1)
 def _client() -> genai.Client:
     """Created on first use, then reused by every call."""
-    return genai.Client(api_key=settings.GEMINI_API_KEY)
+    retry = types.HttpRetryOptions(attempts=4)
+    return genai.Client(api_key=settings.GEMINI_API_KEY, http_options=types.HttpOptions(retry_options=retry))
 
 
 def generate(model: str, system: str, prompt: str, schema=None) -> tuple[str, int | None]:
