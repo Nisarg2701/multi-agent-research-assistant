@@ -10,7 +10,8 @@ def web_node(state: ResearchState) -> dict:
     start = time.perf_counter()
     results, error = [], None
     try:
-        results = search_web(state["question"])
+        query = state.get("search_query") or state["question"]
+        results = search_web(query)
     except Exception as e:
         # A failed search is reported to the answer model; it does not stop the run.
         error = f"web search failed: {e}"

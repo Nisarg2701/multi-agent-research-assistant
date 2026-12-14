@@ -11,7 +11,8 @@ def make_rag_node(index):
 
     def rag_node(state: ResearchState) -> dict:
         start = time.perf_counter()
-        chunks = search_documents(index, state["question"])
+        query = state.get("search_query") or state["question"]
+        chunks = search_documents(index, query)
         latency_ms = round((time.perf_counter() - start) * 1000)
         return {
             "document_chunks": chunks,

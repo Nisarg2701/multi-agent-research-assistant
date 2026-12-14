@@ -47,8 +47,11 @@ def answer_node(state: ResearchState) -> dict:
 
     answer, error, tokens = "", None, None
     start = time.perf_counter()
+    prompt = build_evidence_prompt(state)
+    if state.get("retries"):
+        prompt += f"\n\nReviewer feedback: {state['retries'][-1]['reason']}"
     try:
-        answer, tokens = generate(config.ANSWER_MODEL, system_prompt, build_evidence_prompt(state))
+        answer, tokens = generate(config.ANSWER_MODEL, system_prompt, prompt)
     except Exception as e:
         error = f"answer generation failed: {e}"
         answer = "Sorry, I couldn't generate an answer right now."
