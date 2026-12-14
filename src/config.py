@@ -1,17 +1,19 @@
-"""All settings in one place: environment keys, model names and file paths."""
-import os
+"""App settings: file paths and behaviour. Model settings live in llm/settings.py."""
 from pathlib import Path
 
-from dotenv import load_dotenv
-
-# Loaded once, here. Any module that imports config gets the .env values.
-load_dotenv()
+# Re-exported so nodes read every setting from config.
+from src.llm.settings import ANSWER_MODEL, CRITIC_MODEL, EMBEDDING_MODEL, PROVIDER, ROUTER_MODEL
 
 # --- Paths ---
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = PROJECT_ROOT / "data"
-INDEX_DIR = DATA_DIR / "faiss_rag_index"
 PROMPT_DIR = PROJECT_ROOT / "src" / "prompts"
+
+# Each embedding model needs its own index: their vectors can't be mixed.
+INDEX_DIR = DATA_DIR / (
+    "faiss_rag_index" if PROVIDER == "gemini"
+    else f"faiss_rag_index_{EMBEDDING_MODEL.replace(':', '-').replace('/', '-')}"
+)
 
 ROUTER_PROMPT_PATH = PROMPT_DIR / "router.txt"
 ANSWER_PROMPT_PATH = PROMPT_DIR / "answer.txt"
@@ -22,15 +24,6 @@ PDF_FILES: list[Path] = [
     DATA_DIR / "Prompt Injection Defense Test Sample.pdf",
     DATA_DIR / "Vector Retrieval & Grounded RAG Reference Note.pdf",
 ]
-
-# --- Models, named after the job they do ---
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-ROUTER_MODEL = os.getenv("GEMINI_ROUTER_MODEL")
-# The old name GEMINI_MAIN_MODEL still works, so .env does not have to change today.
-ANSWER_MODEL = os.getenv("GEMINI_ANSWER_MODEL") or os.getenv("GEMINI_MAIN_MODEL")
-# The critic uses the answer model unless you give it its own.
-CRITIC_MODEL = os.getenv("GEMINI_CRITIC_MODEL") or ANSWER_MODEL
-EMBEDDING_MODEL = os.getenv("GEMINI_EMBEDDING_MODEL") or "gemini-embedding-001"
 
 # --- Behaviour ---
 MAX_RETRIES = 2

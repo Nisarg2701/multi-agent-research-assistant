@@ -1,0 +1,59 @@
+"""Entry point: run the test questions, or ask one of your own.
+
+    python -m src.app                    run every test question
+    python -m src.app "your question"    ask a single question
+
+Run from the project root.
+"""
+import sys
+
+from src.graph.graph import build_graph
+
+# (question, sources the router should pick)
+TEST_CASES = [
+    ("What is 4 + 4?", []),
+    ("Who won the most recent Nobel Prize in Physics?", ["web"]),
+    ("What is the role of the router agent in the project brief?", ["rag"]),
+    ("According to the uploaded paper, what's the method, and has anyone published a follow-up since?",
+     ["rag", "web"]),
+]
+
+
+def ask(app, question: str) -> dict:
+    """Run one question and print what every node did, then the answer."""
+    result = app.invoke({"question": question})
+    print(f"\n=== {question}")
+    for entry in result["trace"]:
+        print("  ", entry)
+    print("\n" + result["answer"])
+    return result
+
+
+def run_tests(app) -> int:
+    """Run all test questions and return how many went wrong."""
+    failures = []
+    for question, expected in TEST_CASES:
+        result = ask(app, question)
+        chosen = [source.value for source in result["sources_needed"]]
+        # A failed web search is reported, but it is not a code failure.
+        errors = [e["error"] for e in result["trace"] if e.get("error") and e["node"] != "web"]
+        # The critic may add a source on a retry, so check the router's own choice.
+        routed = [source.value for source in result["trace"][0]["sources"]]
+        if routed != expected or errors:
+            failures.append(f"{question}\n    expected {expected}, got {routed} {errors}")
+        print(f"\n   sources used: {chosen}")
+
+    print(f"\n{len(TEST_CASES) - len(failures)}/{len(TEST_CASES)} passed")
+    for failure in failures:
+        print("FAIL:", failure)
+    return len(failures)
+
+
+if __name__ == "__main__":
+    # Windows consoles can't print some characters found in web results.
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    graph_app = build_graph()
+    if len(sys.argv) > 1:
+        ask(graph_app, " ".join(sys.argv[1:]))
+    else:
+        sys.exit(1 if run_tests(graph_app) else 0)

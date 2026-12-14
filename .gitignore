@@ -23,7 +23,7 @@ build/
 .ruff_cache/
 
 # Vector Store & Local Data
-data/faiss_rag_index/
+data/faiss_rag_index*/
 
 # IDE & OS
 .vscode/

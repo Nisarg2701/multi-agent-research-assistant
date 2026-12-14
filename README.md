@@ -1,6 +1,6 @@
 # Multi-Agent Research Assistant
 
-Answers questions from your PDFs and the web, with citations. Built with LangGraph, Gemini, FAISS and DuckDuckGo.
+Answers questions from your PDFs and the web, with citations. Built with LangGraph, FAISS and DuckDuckGo, on local Ollama models or Gemini.
 
 ## How it works
 
@@ -18,8 +18,9 @@ A **critic** node that checks the answer and retries (at most twice) is written 
 
 ```
 src/
-  config.py       settings, model names, file paths
-  llm.py          the model provider; change this to swap providers
+  app.py          run the tests or ask a question
+  config.py       file paths and behaviour
+  llm/            model layer: settings.py, ollama.py, gemini.py
   prompts/        one text file per model role
   graph/
     graph.py      wiring and entry point
@@ -41,15 +42,30 @@ pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-Fill in `.env`, then run from the project root:
+Models run locally by default:
 
 ```powershell
-python -m src.graph.graph "What is the role of the router agent in the project brief?"
+ollama pull qwen3:1.7b
 ```
 
-Run it with `-m` as shown; running the file directly breaks the `src.` imports.
+```powershell
+ollama pull gemma3:4b
+```
 
-The index in `data/faiss_rag_index/` is built on the first run. Delete that folder after changing the PDFs (listed in `src/config.py`) or the embedding model.
+```powershell
+ollama pull nomic-embed-text
+```
+
+To use Gemini instead, set `LLM_PROVIDER=gemini` and the `GEMINI_` keys in `.env`. Then run from the project root:
+
+```powershell
+python -m src.app                      # all test questions
+python -m src.app "your question"      # one question
+```
+
+Run from the project root with `-m`; running the file directly breaks the `src.` imports.
+
+Each embedding model gets its own index folder under `data/`, built on the first run. Delete it after changing the PDFs (listed in `src/config.py`) or the embedding model.
 
 ## Roadmap
 

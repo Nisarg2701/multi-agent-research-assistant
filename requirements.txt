@@ -14,3 +14,4 @@ langgraph>=0.2.0
 faiss-cpu>=1.16.1
 pypdf>=5.0.0
 ddgs>=6.3.0
+requests
