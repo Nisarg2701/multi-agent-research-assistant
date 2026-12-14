@@ -19,6 +19,7 @@ ROUTER_PROMPT_PATH = PROMPT_DIR / "router.txt"
 ANSWER_PROMPT_PATH = PROMPT_DIR / "answer.txt"
 CRITIC_PROMPT_PATH = PROMPT_DIR / "critic.txt"
 REWRITE_PROMPT_PATH = PROMPT_DIR / "rewrite.txt"
+SUMMARY_PROMPT_PATH = PROMPT_DIR / "summary.txt"
 
 PDF_FILES: list[Path] = [
     DATA_DIR / "Hands-On AI Project_ Multi-Agent Research Assistant.pdf",

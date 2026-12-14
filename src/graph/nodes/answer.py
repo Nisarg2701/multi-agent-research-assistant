@@ -52,7 +52,7 @@ def answer_node(state: ResearchState) -> dict:
     if state.get("retries"):
         prompt += f"\n\nReviewer feedback: {state['retries'][-1]['reason']}"
     if state.get("history"):
-        prompt += "\n\n" + format_history(state["history"])
+        prompt += "\n\n" + format_history(state)
     try:
         answer, tokens = generate(config.ANSWER_MODEL, system_prompt, prompt)
     except Exception as e:

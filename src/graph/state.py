@@ -35,3 +35,4 @@ class ResearchState(TypedDict):
 
     original_question: str         # what the user typed
     history: list[dict]            # {"question", "answer"}, kept across questions
+    summary: str                   # older turns, condensed
