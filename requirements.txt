@@ -15,3 +15,5 @@ faiss-cpu>=1.16.1
 pypdf>=5.0.0
 ddgs>=6.3.0
 requests
+chromadb
+langchain-chroma

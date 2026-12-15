@@ -15,6 +15,8 @@ INDEX_DIR = DATA_DIR / (
     else f"faiss_rag_index_{EMBEDDING_MODEL.replace(':', '-').replace('/', '-')}"
 )
 
+MEMORY_DIR = DATA_DIR / f"chroma_memory_{EMBEDDING_MODEL.replace(':', '-').replace('/', '-')}"
+
 ROUTER_PROMPT_PATH = PROMPT_DIR / "router.txt"
 ANSWER_PROMPT_PATH = PROMPT_DIR / "answer.txt"
 CRITIC_PROMPT_PATH = PROMPT_DIR / "critic.txt"
