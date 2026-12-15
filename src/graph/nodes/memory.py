@@ -2,6 +2,8 @@
 from src import config
 from src.graph.state import ResearchState
 from src.llm import generate
+from langchain_core.runnables import RunnableConfig
+from src.graph.sources.memory_store import save_memory
 
 MAX_TURNS = 6   # summarise once there are more than this
 KEEP_TURNS = 4  # newest turns kept word for word
@@ -58,3 +60,18 @@ def remember_node(state: ResearchState) -> dict:
         "summary": summary,
         "trace": [{"node": "summary", "turns_folded": len(old), "summary": summary, "error": None}],
     }
+
+def _last(state: ResearchState, node: str) -> dict:
+    """The newest trace entry written by this node, or {}."""
+    return next((e for e in reversed(state.get("trace", [])) if e.get("node") == node), {})
+
+
+def save_node(state: ResearchState, config: RunnableConfig) -> dict:
+    """Write the finished turn to long-term memory, if it was a good one."""
+    if _last(state, "critic").get("passed") is not True or _last(state, "answer").get("error"):
+        return {"trace": [{"node": "save", "saved": False, "error": None}]}
+    try:
+        save_memory(state["original_question"], state["answer"], config["configurable"]["thread_id"])
+    except Exception as e:
+        return {"trace": [{"node": "save", "saved": False, "error": f"memory save failed: {e}"}]}
+    return {"trace": [{"node": "save", "saved": True, "error": None}]}

@@ -1,6 +1,6 @@
 """Wiring only: which nodes exist and how they connect.
 
-reset -> rewrite -> router -> rag/web -> answer -> critic -> remember -> END (or retry)
+reset -> rewrite -> router -> rag/web -> answer -> critic -> remember -> save -> END (or retry)
 
 Run it through src/app.py.
 """
@@ -17,7 +17,7 @@ from src.graph.sources.documents import load_or_build_index
 from src.graph.state import ResearchState
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
-from src.graph.nodes.memory import remember_node, rewrite_node
+from src.graph.nodes.memory import remember_node, rewrite_node, save_node
 
 
 def next_step(state: ResearchState) -> str:
@@ -30,7 +30,7 @@ def after_critic(state: ResearchState):
     return "remember" if state["is_final"] else next_step(state)
 
 
-def build_graph():
+def build_graph(long_term_memory: bool = True):
     """Load the document index and return the compiled graph."""
     index = load_or_build_index()
     targets = [Source.RAG.value, Source.WEB.value, "answer"]
@@ -52,7 +52,12 @@ def build_graph():
         graph.add_conditional_edges(node, next_step, targets)
     graph.add_edge("answer", "critic")
     graph.add_conditional_edges("critic", after_critic, targets + ["remember"])
-    graph.add_edge("remember", END)
+    if long_term_memory:
+        graph.add_node("save", save_node)
+        graph.add_edge("remember", "save")
+        graph.add_edge("save", END)
+    else:
+        graph.add_edge("remember", END)
 
     serde = JsonPlusSerializer(allowed_msgpack_modules=[("src.graph.schemas", "Source")])
     return graph.compile(checkpointer=InMemorySaver(serde=serde))

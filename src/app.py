@@ -53,7 +53,7 @@ def run_tests(app) -> int:
 if __name__ == "__main__":
     # Windows consoles can't print some characters found in web results.
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    graph_app = build_graph()
+    graph_app = build_graph(long_term_memory=len(sys.argv) > 1)
     if sys.argv[1:] == ["--chat"]:
         thread_id = str(uuid4())  # one id for the whole chat
         while question := input("\nYou (Enter to quit): ").strip():
