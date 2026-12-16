@@ -17,7 +17,7 @@ from src.graph.sources.documents import load_or_build_index
 from src.graph.state import ResearchState
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
-from src.graph.nodes.memory import remember_node, rewrite_node, save_node
+from src.graph.nodes.memory import remember_node, rewrite_node, save_node, recall_node
 
 
 def next_step(state: ResearchState) -> str:
@@ -47,16 +47,19 @@ def build_graph(long_term_memory: bool = True):
 
     graph.add_edge(START, "reset")
     graph.add_edge("reset", "rewrite")
-    graph.add_edge("rewrite", "router")
     for node in ("router", Source.RAG.value, Source.WEB.value):
         graph.add_conditional_edges(node, next_step, targets)
     graph.add_edge("answer", "critic")
     graph.add_conditional_edges("critic", after_critic, targets + ["remember"])
     if long_term_memory:
+        graph.add_node("recall", recall_node)
+        graph.add_edge("rewrite", "recall")
+        graph.add_edge("recall", "router")
         graph.add_node("save", save_node)
         graph.add_edge("remember", "save")
         graph.add_edge("save", END)
     else:
+        graph.add_edge("rewrite", "router")
         graph.add_edge("remember", END)
 
     serde = JsonPlusSerializer(allowed_msgpack_modules=[("src.graph.schemas", "Source")])

@@ -36,3 +36,5 @@ class ResearchState(TypedDict):
     original_question: str         # what the user typed
     history: list[dict]            # {"question", "answer"}, kept across questions
     summary: str                   # older turns, condensed
+
+    memories: list[dict]           # {"text", "saved_at", "score"} from earlier chats

@@ -3,7 +3,7 @@ from src.graph.state import ResearchState
 
 def reset_node(state: ResearchState) -> dict:
     return {
-         "sources_needed": [],
+        "sources_needed": [],
         "pending_sources": [],
         "document_chunks": [],
         "web_results": [],
@@ -14,4 +14,5 @@ def reset_node(state: ResearchState) -> dict:
         # These two are append-only, so they need Overwrite to be emptied.
         "retries": Overwrite([]),
         "trace": Overwrite([]),
+        "memories": [],
     }

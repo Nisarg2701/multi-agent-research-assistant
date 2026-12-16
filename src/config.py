@@ -17,6 +17,9 @@ INDEX_DIR = DATA_DIR / (
 
 MEMORY_DIR = DATA_DIR / f"chroma_memory_{EMBEDDING_MODEL.replace(':', '-').replace('/', '-')}"
 
+# Memories scoring above this are unrelated. Each embedding model scores differently.
+MEMORY_MAX_SCORE = 0.38 if PROVIDER == "gemini" else 0.5
+
 ROUTER_PROMPT_PATH = PROMPT_DIR / "router.txt"
 ANSWER_PROMPT_PATH = PROMPT_DIR / "answer.txt"
 CRITIC_PROMPT_PATH = PROMPT_DIR / "critic.txt"
