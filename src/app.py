@@ -8,6 +8,7 @@ Run from the project root.
 import sys
 from uuid import uuid4
 from src.graph.graph import build_graph
+from src.graph.sources.memory_store import forget_all
 
 # (question, sources the router should pick)
 TEST_CASES = [
@@ -50,9 +51,22 @@ def run_tests(app) -> int:
     return len(failures)
 
 
+"""Entry point: run the test questions, or ask one of your own.
+
+    python -m src.app                    run every test question
+    python -m src.app "your question"    ask a single question
+    python -m src.app --chat             chat until you press Enter on an empty line
+    python -m src.app --forget           wipe long-term memory
+
+Run from the project root.
+"""
 if __name__ == "__main__":
     # Windows consoles can't print some characters found in web results.
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    if sys.argv[1:] == ["--forget"]:
+        forget_all()
+        print("Long-term memory wiped.")
+        sys.exit()
     graph_app = build_graph(long_term_memory=len(sys.argv) > 1)
     if sys.argv[1:] == ["--chat"]:
         thread_id = str(uuid4())  # one id for the whole chat

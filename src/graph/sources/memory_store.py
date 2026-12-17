@@ -4,8 +4,9 @@ from functools import lru_cache
 
 from langchain_chroma import Chroma
 
-from src.config import MEMORY_DIR
+from src.config import DATA_DIR, MEMORY_DIR
 from src.llm import get_embeddings
+import shutil
 
 
 @lru_cache(maxsize=1)
@@ -35,4 +36,6 @@ def recall_memories(question: str, thread_id: str, k:int = 3) -> list[dict]:
     ]
 
 def forget_all() -> None:
-    _store().reset_collection()
+    """Delete every memory folder, including other embedding models'."""
+    for folder in DATA_DIR.glob("chroma_memory*"):
+        shutil.rmtree(folder)
