@@ -39,6 +39,9 @@ def build_evidence_prompt(state: ResearchState) -> str:
         parts.append(f'<document source="{chunk["source"]}" page="{chunk["page"]}">\n{chunk["text"]}\n</document>')
     for result in results:
         parts.append(f'<web url="{result["url"]}">\n{result["text"]}\n</web>')
+        # Oldest first, so the model can tell which memory is newer.
+    for memory in sorted(state.get("memories", []), key=lambda m: m["saved_at"]):
+        parts.append(f"<memory>\n{memory['text']}\n</memory>")
     parts.append(f"Question: {state['question']}")
     return "\n\n".join(parts)
 
