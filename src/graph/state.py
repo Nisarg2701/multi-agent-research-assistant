@@ -27,14 +27,14 @@ class ResearchState(TypedDict):
 
     # Critic loop
     is_final: bool                 # True stops the loop
-    search_query: str              # the critic's better query (not yet read by rag/web)
+    search_query: str              # the critic's better query, used by rag and web
     retries: Annotated[list[dict], operator.add]  # {"attempt", "reason", "search_query"}
 
-    # One entry per node run, for debugging and the UI
-    trace: Annotated[list[dict], operator.add]
-
+    # Memory
     original_question: str         # what the user typed
     history: list[dict]            # {"question", "answer"}, kept across questions
     summary: str                   # older turns, condensed
-
     memories: list[dict]           # {"text", "saved_at", "score"} from earlier chats
+
+    # One entry per node run, for debugging and the UI
+    trace: Annotated[list[dict], operator.add]

@@ -1,6 +1,7 @@
 """Critic: checks the answer against the evidence and asks for a retry if it fails.
 
-Not wired into graph.py yet.
+It runs after answer. A pass, or the retry limit, ends the loop; otherwise it
+names what to search again.
 """
 import time
 

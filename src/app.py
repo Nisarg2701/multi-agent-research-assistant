@@ -2,6 +2,8 @@
 
     python -m src.app                    run every test question
     python -m src.app "your question"    ask a single question
+    python -m src.app --chat             chat until you press Enter on an empty line
+    python -m src.app --forget           wipe long-term memory
 
 Run from the project root.
 """
@@ -51,15 +53,6 @@ def run_tests(app) -> int:
     return len(failures)
 
 
-"""Entry point: run the test questions, or ask one of your own.
-
-    python -m src.app                    run every test question
-    python -m src.app "your question"    ask a single question
-    python -m src.app --chat             chat until you press Enter on an empty line
-    python -m src.app --forget           wipe long-term memory
-
-Run from the project root.
-"""
 if __name__ == "__main__":
     # Windows consoles can't print some characters found in web results.
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")

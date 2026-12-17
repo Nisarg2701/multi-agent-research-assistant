@@ -9,8 +9,8 @@ from src.graph.state import ResearchState
 def web_node(state: ResearchState) -> dict:
     start = time.perf_counter()
     results, error = [], None
+    query = state.get("search_query") or state["question"]
     try:
-        query = state.get("search_query") or state["question"]
         results = search_web(query)
     except Exception as e:
         # A failed search is reported to the answer model; it does not stop the run.
@@ -19,5 +19,5 @@ def web_node(state: ResearchState) -> dict:
     return {
         "web_results": results,
         "pending_sources": state["pending_sources"][1:],
-        "trace": [{"node": Source.WEB.value, "results": len(results), "latency_ms": latency_ms, "error": error}],
+        "trace": [{"node": Source.WEB.value, "query": query, "results": len(results), "latency_ms": latency_ms, "error": error}],
     }
