@@ -7,6 +7,8 @@ import streamlit as st
 from src.formatting import number_citations, reference_markdown, web_titles
 from src.graph.graph import build_graph
 
+from src.graph.sources.documents import DOCUMENT_NAMES, MAX_UPLOAD_MB, add_pdf, load_or_build_index, safe_filename
+
 BASE_FIELDS = {"node", "input", "output", "tokens", "latency_ms", "error"}
 MAX_CHARS = 1500
 
@@ -14,8 +16,12 @@ st.set_page_config(page_title="Research Assistant")
 st.title("Research Assistant")
 
 @st.cache_resource
+def get_index():
+    return load_or_build_index()
+
+@st.cache_resource
 def get_graph():
-    return build_graph(long_term_memory=False)
+    return build_graph(long_term_memory=False, index=get_index())
 
 def as_text(value) -> str:
     """Text for display: strings as they are, lists and dicts as readable JSON, cut if very long."""
@@ -75,6 +81,33 @@ def show_trace(trace: list[dict]) -> None:
                 show_step(entry)
 
 graph = get_graph()
+
+def add_upload(file) -> tuple[bool, str]:
+    """Add one uploaded PDF to the index. Returns (worked, message for the user)."""
+    name = safe_filename(file.name)
+    if name in DOCUMENT_NAMES:
+        return False, f"{name}: a document with this name is already loaded"
+    try:
+        with st.spinner(f"Reading {name}..."):
+            count = add_pdf(get_index(), file.name, file.getvalue())
+    except ValueError as e:
+        return False, f"{name}: {e}"
+    except Exception as e:
+        return False, f"{name}: could not add it ({e})"
+    return True, f"{name}: added ({count} chunks)"
+
+if "uploads" not in st.session_state:
+    st.session_state.uploads = {}
+
+with st.sidebar:
+    st.header("Documents")
+    files = st.file_uploader("Add PDFs", type="pdf", accept_multiple_files=True, max_upload_size=MAX_UPLOAD_MB)
+    for file in files:
+        if file.file_id not in st.session_state.uploads:
+            st.session_state.uploads[file.file_id] = add_upload(file)
+        worked, message = st.session_state.uploads[file.file_id]
+        (st.success if worked else st.error)(message)
+    st.caption("Loaded: " + ", ".join(DOCUMENT_NAMES))
 
 if "thread_id" not in st.session_state:
     st.session_state.thread_id = str(uuid4())

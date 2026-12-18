@@ -5,7 +5,7 @@ from pydantic import ValidationError
 
 from src import config
 from src.graph.schemas import RouteDecision, Source
-from src.graph.sources.documents import safe_filename
+from src.graph.sources.documents import DOCUMENT_NAMES
 from src.graph.state import ResearchState
 from src.graph.trace import trace_entry
 from src.llm import generate
@@ -13,7 +13,7 @@ from src.llm import generate
 
 def load_router_prompt() -> str:
     """The router prompt with the document file names filled in."""
-    names = ",\n ".join(safe_filename(path.name) for path in config.PDF_FILES)
+    names = ",\n ".join(DOCUMENT_NAMES)
     return config.load_prompt(config.ROUTER_PROMPT_PATH).replace("{documents}", names)
 
 

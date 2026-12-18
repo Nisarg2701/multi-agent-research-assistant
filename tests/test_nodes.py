@@ -18,6 +18,8 @@ from src.graph.sources import web as web_source
 from src.graph.sources.documents import safe_filename
 from src.graph.trace import trace_entry
 import src.graph.nodes.web as web_node_mod
+from src.graph.nodes import router as router_mod
+from src.graph.sources import documents
 
 CONFIG = {"configurable": {"thread_id": "t1"}}
 
@@ -359,3 +361,10 @@ def test_save_stores_a_good_turn(monkeypatch):
 def test_save_skips_turns_not_worth_remembering(monkeypatch, state):
     monkeypatch.setattr(memory_mod, "save_memory", lambda *a: pytest.fail("saved a bad turn"))
     assert memory_mod.save_node(state, CONFIG)["trace"][0]["saved"] is False
+
+def test_router_prompt_follows_the_document_list():
+    documents.DOCUMENT_NAMES.append("new upload.pdf")
+    try:
+        assert "new upload.pdf" in router_mod.load_router_prompt()
+    finally:
+        documents.DOCUMENT_NAMES.remove("new upload.pdf")
