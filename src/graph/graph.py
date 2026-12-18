@@ -1,6 +1,7 @@
 """Wiring only: which nodes exist and how they connect.
 
-reset -> rewrite -> router -> rag/web -> answer -> critic -> remember -> save -> END (or retry)
+reset -> rewrite -> recall -> router -> rag/web -> answer -> critic -> remember -> save -> END
+(or retry: critic back to rag/web/answer). recall and save exist only with long_term_memory.
 
 Run it through src/app.py.
 """
@@ -30,9 +31,15 @@ def after_critic(state: ResearchState):
     return "remember" if state["is_final"] else next_step(state)
 
 
-def build_graph(long_term_memory: bool = True):
-    """Load the document index and return the compiled graph."""
-    index = load_or_build_index()
+def build_graph(long_term_memory: bool = True, index=None):
+    """Return the compiled graph.
+
+    Pass your own index to keep a handle on it: adding documents to that same
+    object makes them searchable without rebuilding the graph (which would also
+    lose the chat memory). Without one, the saved index is loaded.
+    """
+    if index is None:
+        index = load_or_build_index()
     targets = [Source.RAG.value, Source.WEB.value, "answer"]
 
     graph = StateGraph(ResearchState)

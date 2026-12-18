@@ -25,6 +25,7 @@ build/
 # Vector Store & Local Data
 data/faiss_rag_index*/
 data/chroma_memory*/
+data/uploads/
 
 # IDE & OS
 .vscode/

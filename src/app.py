@@ -22,13 +22,32 @@ TEST_CASES = [
 ]
 
 
+def _short(value, limit: int = 110) -> str:
+    """One line of a trace input or output, cut to fit the console."""
+    text = " ".join(str(value).split())
+    return text if len(text) <= limit else text[:limit] + "..."
+
+
+def print_trace(trace: list[dict]) -> None:
+    """One block per node: time and tokens, then what it was given and what it returned."""
+    for entry in trace:
+        tokens = entry["tokens"] if entry["tokens"] is not None else "-"
+        print(f"   {entry['node']:<9} {entry['latency_ms']:>6} ms  {tokens:>5} tokens")
+        print(f"       in : {_short(entry['input'])}")
+        print(f"       out: {_short(entry['output'])}")
+        if entry["error"]:
+            print(f"       ERROR: {_short(entry['error'], 200)}")
+    total_tokens = sum(e["tokens"] or 0 for e in trace)
+    total_ms = sum(e["latency_ms"] for e in trace)
+    print(f"   total     {total_ms:>6} ms  {total_tokens:>5} tokens")
+
+
 def ask(app, question: str, thread_id: str) -> dict:
     """Run one question and print what every node did, then the answer."""
     config = {"configurable": {"thread_id": thread_id}}
     result = app.invoke({"question": question}, config)
     print(f"\n=== {question}")
-    for entry in result["trace"]:
-        print("  ", entry)
+    print_trace(result["trace"])
     print("\n" + result["answer"])
     return result
 
@@ -42,7 +61,8 @@ def run_tests(app) -> int:
         # A failed web search is reported, but it is not a code failure.
         errors = [e["error"] for e in result["trace"] if e.get("error") and e["node"] != "web"]
         # The critic may add a source on a retry, so check the router's own choice.
-        routed = [source.value for source in result["trace"][0]["sources"]]
+        router_entry = next(e for e in result["trace"] if e["node"] == "router")
+        routed = [source.value for source in router_entry["sources"]]
         if routed != expected or errors:
             failures.append(f"{question}\n    expected {expected}, got {routed} {errors}")
         print(f"\n   sources used: {chosen}")

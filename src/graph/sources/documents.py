@@ -1,4 +1,5 @@
 """The PDF index: build it, load it and search it (FAISS)."""
+import re
 from pathlib import Path
 from typing import Sequence
 
@@ -9,6 +10,15 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from src.config import INDEX_DIR, PDF_FILES
 from src.llm import get_embeddings
+
+
+def safe_filename(name: str) -> str:
+    """A file name that is safe to put in a prompt: no quotes, tags or line breaks.
+
+    File names end up in the router's system prompt and in <document source="...">,
+    so an uploaded file's name is untrusted text.
+    """
+    return re.sub(r"[^\w .&()-]", "", name).strip()[:80] or "file"
 
 
 def build_index(
@@ -24,7 +34,7 @@ def build_index(
             raise FileNotFoundError(f"PDF not found at: {pdf_path}")
         for page in PyPDFLoader(str(pdf_path)).load():
             # PyPDFLoader counts pages from 0; citations count from 1.
-            page.metadata["source"] = pdf_path.name
+            page.metadata["source"] = safe_filename(pdf_path.name)
             page.metadata["page"] = page.metadata.get("page", 0) + 1
             pages.append(page)
 

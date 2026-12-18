@@ -17,3 +17,10 @@ ddgs>=6.3.0
 requests
 chromadb
 langchain-chroma
+
+# UI
+streamlit>=1.40.0
+pandas
+
+# Tests
+pytest

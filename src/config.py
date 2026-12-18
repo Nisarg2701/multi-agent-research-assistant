@@ -34,6 +34,9 @@ PDF_FILES: list[Path] = [
 
 # --- Behaviour ---
 MAX_RETRIES = 2
+# A retry adds new evidence to the old. These caps keep the prompt inside the model's context.
+MAX_CHUNKS = 12
+MAX_WEB_RESULTS = 8
 
 
 def load_prompt(path: Path) -> str:

@@ -7,34 +7,48 @@ import time
 
 from src import config
 from src.graph.nodes.answer import build_evidence_prompt
+from src.graph.nodes.memory import format_history
 from src.graph.schemas import Critique
 from src.graph.state import ResearchState
+from src.graph.trace import last_entry, trace_entry
 from src.llm import generate
 
 
-def _stop(passed: bool | None, reason: str) -> dict:
-    """End the loop without a verdict from the model."""
-    return {"is_final": True, "trace": [{"node": "critic", "passed": passed, "reason": reason}]}
+def _stop(start: float, inputs: str, passed: bool | None, reason: str,
+          output: str = "", tokens: int | None = None, error: str | None = None) -> dict:
+    """End the loop without asking for a retry."""
+    return {
+        "is_final": True,
+        "trace": [trace_entry("critic", start, inputs, output, tokens, error, passed=passed, reason=reason)],
+    }
 
 
 def critic_node(state: ResearchState) -> dict:
+    start = time.perf_counter()
     needed = state.get("sources_needed", [])
+
+    # A failed answer is an error message, not something to check or retry.
+    if last_entry(state, "answer").get("error"):
+        return _stop(start, "", None, "the answer failed, so there is nothing to check")
 
     # No sources were used (e.g. "4 + 4"), so there is nothing to check against.
     if not needed:
-        return _stop(True, "no sources to check")
+        return _stop(start, "", True, "no sources to check")
 
-    critic_input = build_evidence_prompt(state) + f"\n\n<answer>\n{state['answer']}\n</answer>"
+    # The conversation is included because facts about the user come from it.
+    critic_input = build_evidence_prompt(state)
+    if state.get("history"):
+        critic_input += "\n\n" + format_history(state)
+    critic_input += f"\n\n<answer>\n{state['answer']}\n</answer>"
 
-    start = time.perf_counter()
+    text, tokens = "", None
     try:
         system_prompt = config.load_prompt(config.CRITIC_PROMPT_PATH)
-        text, _ = generate(config.CRITIC_MODEL, system_prompt, critic_input, schema=Critique)
+        text, tokens = generate(config.CRITIC_MODEL, system_prompt, critic_input, schema=Critique)
         critique = Critique.model_validate_json(text)
     except Exception as e:
         # A broken critic must not block the answer.
-        return _stop(None, f"critic failed: {e}")
-    latency_ms = round((time.perf_counter() - start) * 1000)
+        return _stop(start, critic_input, None, f"critic failed: {e}", text, tokens, error=f"critic failed: {e}")
 
     # Stop if the answer passed, or the retry limit is used up.
     attempts = len(state.get("retries", []))
@@ -42,7 +56,8 @@ def critic_node(state: ResearchState) -> dict:
 
     update = {
         "is_final": is_final,
-        "trace": [{"node": "critic", "passed": critique.passed, "reason": critique.reason, "latency_ms": latency_ms}],
+        "trace": [trace_entry("critic", start, critic_input, text, tokens, None,
+                              passed=critique.passed, reason=critique.reason)],
     }
     if not is_final:
         update["search_query"] = critique.search_query

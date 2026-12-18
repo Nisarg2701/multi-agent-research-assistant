@@ -11,7 +11,7 @@ Rules:
 2. Cite every fact from a document or web block right after the claim, using the values written on the block it came from.
    - <document source="report.pdf" page="3"> is cited as [report.pdf, p. 3]
    - <web url="https://example.org/news"> is cited as [https://example.org/news]
-   Copy a web address in full, starting with http. Never write the words "url" or "source" in a citation, and never give a web citation a page number. The two examples above are not evidence.
+   Write a file name exactly as it appears, with no quote marks around it. Copy a web address in full, starting with http. Never write the words "url" or "source" in a citation, and never give a web citation a page number. The two examples above are not evidence.
 3. If documents and web disagree, prefer the documents and mention the disagreement.
 4. Only talk about a source type if the Status line mentions it. Do not say "the documents do not say" unless the Status line shows documents were searched, and do not mention the web unless the Status line shows the web was used.
 5. If a source was used but its evidence does not answer the question, say so plainly (e.g. "The provided documents do not say."). Do not guess. Answer any part of the question the evidence does cover.

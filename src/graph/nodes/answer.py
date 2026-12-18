@@ -1,9 +1,11 @@
 """Answer: writes the final reply from the collected evidence, with citations."""
+import re
 import time
 
 from src import config
 from src.graph.schemas import Source
 from src.graph.state import ResearchState
+from src.graph.trace import last_entry, trace_entry
 from src.llm import generate
 from src.graph.nodes.memory import format_history
 
@@ -15,20 +17,16 @@ def build_evidence_prompt(state: ResearchState) -> str:
     results = state.get("web_results", [])
 
     # The most recent web attempt decides whether the search failed.
-    web_error = next(
-        (entry.get("error") for entry in reversed(state.get("trace", []))
-         if entry.get("node") == Source.WEB.value),
-        None,
-    )
+    web_error = last_entry(state, Source.WEB.value).get("error")
 
     status = []
     if Source.RAG in needed:
         status.append(f"Documents: {len(chunks)} chunks." if chunks else "Documents: no results.")
     if Source.WEB in needed:
-        if web_error:
-            status.append("Web: search failed.")
-        elif results:
+        if results:  # results kept from an earlier attempt still count
             status.append(f"Web: {len(results)} results.")
+        elif web_error:
+            status.append("Web: search failed.")
         else:
             status.append("Web: no results.")
     if not status:
@@ -46,6 +44,17 @@ def build_evidence_prompt(state: ResearchState) -> str:
     return "\n\n".join(parts)
 
 
+def clean_citations(answer: str) -> str:
+    """Remove quote marks the model sometimes puts inside a citation.
+
+    ["report.pdf", p. 3] becomes [report.pdf, p. 3]. Text outside square brackets is untouched.
+    """
+    def strip(match: re.Match) -> str:
+        return "[" + re.sub(r'["“”]', "", match.group(1)) + "]"
+
+    return re.sub(r"\[([^\[\]]*)\]", strip, answer)
+
+
 def answer_node(state: ResearchState) -> dict:
     system_prompt = config.load_prompt(config.ANSWER_PROMPT_PATH)
 
@@ -58,10 +67,10 @@ def answer_node(state: ResearchState) -> dict:
         prompt += "\n\n" + format_history(state)
     try:
         answer, tokens = generate(config.ANSWER_MODEL, system_prompt, prompt)
+        answer = clean_citations(answer)
     except Exception as e:
         error = f"answer generation failed: {e}"
         answer = "Sorry, I couldn't generate an answer right now."
-    latency_ms = round((time.perf_counter() - start) * 1000)
 
     citations = [f'{c["source"]}, p. {c["page"]}' for c in state.get("document_chunks", [])]
     citations += [r["url"] for r in state.get("web_results", [])]
@@ -69,5 +78,5 @@ def answer_node(state: ResearchState) -> dict:
     return {
         "answer": answer,
         "citations": citations,
-        "trace": [{"node": "answer", "latency_ms": latency_ms, "tokens": tokens, "error": error}],
+        "trace": [trace_entry("answer", start, prompt, answer, tokens, error)],
     }
