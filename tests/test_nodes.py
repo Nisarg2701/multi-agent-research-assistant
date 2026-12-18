@@ -60,8 +60,10 @@ def test_trace_entry_has_every_field():
 class FakeDDGS:
     """Returns each queued reply in turn; an Exception in the queue is raised."""
     replies: list = []
+    backends: list = []  # the backend each try asked for
 
-    def text(self, query, max_results):
+    def text(self, query, max_results, backend="auto"):
+        FakeDDGS.backends.append(backend)
         reply = FakeDDGS.replies.pop(0)
         if isinstance(reply, Exception):
             raise reply
@@ -86,6 +88,24 @@ def test_search_web_drops_results_without_a_real_link(monkeypatch):
     assert [r["url"] for r in web_source.search_web("q", pause=0)] == ["https://a.org"]
     FakeDDGS.replies = [redirect, HIT]  # only unusable links: counts as empty, so it retries
     assert [r["url"] for r in web_source.search_web("q", pause=0)] == ["https://a.org"]
+
+
+def test_search_web_switches_backend_on_each_retry(monkeypatch):
+    monkeypatch.setattr(web_source, "DDGS", FakeDDGS)
+    FakeDDGS.backends = []
+    FakeDDGS.replies = [RuntimeError("No results found."), [], HIT]
+    assert len(web_source.search_web("q", pause=0)) == 1
+    assert FakeDDGS.backends == web_source.BACKENDS
+    assert FakeDDGS.backends[0] != FakeDDGS.backends[1]
+
+
+def test_search_web_pauses_longer_each_time(monkeypatch):
+    monkeypatch.setattr(web_source, "DDGS", FakeDDGS)
+    sleeps = []
+    monkeypatch.setattr(web_source.time, "sleep", sleeps.append)
+    FakeDDGS.replies = [[], [], []]
+    web_source.search_web("q", pause=1.0)
+    assert sleeps == [1.0, 2.0]  # no pause after the last try
 
 
 def test_search_web_retries_an_error(monkeypatch):
