@@ -21,9 +21,10 @@ def make_rag_node(index):
             # An empty or broken index is reported to the answer model; it does not stop the run.
             error = f"document search failed: {e}"
 
-        # A retry adds to the evidence instead of replacing it.
+        # A retry adds to the evidence instead of replacing it. A chunk found again moves to
+        # the end, because the oldest chunks are the ones dropped over the cap.
         earlier = state.get("document_chunks", [])
-        merged = (earlier + [c for c in found if c not in earlier])[-config.MAX_CHUNKS:]
+        merged = ([c for c in earlier if c not in found] + found)[-config.MAX_CHUNKS:]
         return {
             "document_chunks": merged,
             "pending_sources": state["pending_sources"][1:],

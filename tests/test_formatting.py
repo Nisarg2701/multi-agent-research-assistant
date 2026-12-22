@@ -32,6 +32,12 @@ def test_document_citations_are_numbered_without_a_link():
     assert reference_markdown(refs[1]) == "2. other.pdf, p. 12"
 
 
+def test_csv_citations_are_numbered_with_their_place():
+    text, refs = number_citations("A [sales.csv, rows 2-19]. B [sales.csv, summary, a.pdf, p. 1]. C [Data.CSV, row 5].")
+    assert text == "A [1]. B [2, 3]. C [4]."
+    assert [r["label"] for r in refs] == ["sales.csv, rows 2-19", "sales.csv, summary", "a.pdf, p. 1", "Data.CSV, row 5"]
+
+
 def test_documents_and_web_share_one_numbering():
     text, refs = number_citations(f"X [a.pdf, p. 2] Y [{EW}] Z [a.pdf, p. 2].", TITLES)
     assert text == "X [1] Y [2] Z [1]."

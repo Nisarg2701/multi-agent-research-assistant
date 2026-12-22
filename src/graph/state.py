@@ -18,7 +18,7 @@ class ResearchState(TypedDict):
     pending_sources: list[Source]  # sources still to be searched, in order
 
     # Evidence
-    document_chunks: list[dict]    # {"text", "source", "page"}
+    document_chunks: list[dict]    # {"text", "source", "location"}
     web_results: list[dict]        # {"title", "url", "text"}
 
     # Output

@@ -1,7 +1,7 @@
 """Display helpers, kept free of Streamlit so they can be tested.
 
 The model cites inline with the full web address or file name, for example
-[https://a.org/long/path] or [report.pdf, p. 3]. That is exact but hard to read, so
+[https://a.org/long/path], [report.pdf, p. 3] or [sales.csv, rows 2-5]. That is exact but hard to read, so
 number_citations swaps each citation for a number and returns the references to show
 under the answer. The stored answer is not changed: only what is displayed.
 """
@@ -9,8 +9,13 @@ import re
 from urllib.parse import urlparse
 
 _GROUP = re.compile(r"\[([^\[\]]+)\]")
-# One citation inside a bracket group: a web address, or "file.pdf, p. 3".
-_CITE = re.compile(r"(https?://[^\s\],;]+)|([^\[\],;]+?\.pdf),\s*p\.\s*(\d+)")
+# One citation inside a bracket group: a web address, or a file name and a place in it:
+# "file.pdf, p. 3", "file.csv, rows 2-5", "file.csv, row 5" or "file.csv, summary".
+_CITE = re.compile(
+    r"(https?://[^\s\],;]+)"
+    r"|([^\[\],;]+?\.(?:pdf|csv)),\s*(p\.\s*\d+|rows?\s*\d+(?:-\d+)?|summary)",
+    re.IGNORECASE,
+)
 
 
 def web_titles(trace: list[dict]) -> dict[str, str]:
@@ -57,8 +62,8 @@ def number_citations(answer: str, titles: dict[str, str] | None = None) -> tuple
                 label = titles[address] if known else f"{domain} (not in the search results)"
                 n = number_for(address, label, address if known else None)
             else:
-                name, page = cite.group(2).strip(), cite.group(3)
-                n = number_for(f"{name}|{page}", f"{name}, p. {page}", None)
+                label = f"{cite.group(2).strip()}, {cite.group(3)}"
+                n = number_for(label, label, None)
             if n not in used:
                 used.append(n)
         return "[" + ", ".join(map(str, used)) + "]"

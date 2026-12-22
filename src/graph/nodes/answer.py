@@ -10,6 +10,18 @@ from src.llm import generate
 from src.graph.nodes.memory import format_history
 
 
+# The tags that mark blocks in our prompts, opening or closing.
+_BLOCK_TAG = re.compile(r"<(?=\s*/?\s*(?:document|web|memory|conversation|answer)\b)", re.IGNORECASE)
+
+
+def escape_tags(text: str) -> str:
+    """Stop untrusted text from closing its own block or opening a fake one.
+
+    "</document>" in a CSV cell becomes "&lt;/document>". Any other "<" is left alone.
+    """
+    return _BLOCK_TAG.sub("&lt;", text)
+
+
 def build_evidence_prompt(state: ResearchState) -> str:
     """Status line, evidence blocks and question, in the format answer.txt describes."""
     needed = state.get("sources_needed", [])
@@ -34,12 +46,13 @@ def build_evidence_prompt(state: ResearchState) -> str:
 
     parts = ["Status: " + " ".join(status)]
     for chunk in chunks:
-        parts.append(f'<document source="{chunk["source"]}" page="{chunk["page"]}">\n{chunk["text"]}\n</document>')
+        parts.append(f'<document source="{chunk["source"]}" location="{chunk["location"]}">\n'
+                     f'{escape_tags(chunk["text"])}\n</document>')
     for result in results:
-        parts.append(f'<web url="{result["url"]}">\n{result["text"]}\n</web>')
+        parts.append(f'<web url="{result["url"]}">\n{escape_tags(result["text"])}\n</web>')
         # Oldest first, so the model can tell which memory is newer.
     for memory in sorted(state.get("memories", []), key=lambda m: m["saved_at"]):
-        parts.append(f"<memory>\n{memory['text']}\n</memory>")
+        parts.append(f"<memory>\n{escape_tags(memory['text'])}\n</memory>")
     parts.append(f"Question: {state['question']}")
     return "\n\n".join(parts)
 
@@ -72,7 +85,7 @@ def answer_node(state: ResearchState) -> dict:
         error = f"answer generation failed: {e}"
         answer = "Sorry, I couldn't generate an answer right now."
 
-    citations = [f'{c["source"]}, p. {c["page"]}' for c in state.get("document_chunks", [])]
+    citations = [f'{c["source"]}, {c["location"]}' for c in state.get("document_chunks", [])]
     citations += [r["url"] for r in state.get("web_results", [])]
 
     return {

@@ -7,7 +7,7 @@ import streamlit as st
 from src.formatting import number_citations, reference_markdown, web_titles
 from src.graph.graph import build_graph
 
-from src.graph.sources.documents import DOCUMENT_NAMES, MAX_UPLOAD_MB, add_pdf, load_or_build_index, safe_filename
+from src.graph.sources.documents import DOCUMENT_NAMES, MAX_UPLOAD_MB, add_csv, add_pdf, load_or_build_index, safe_filename
 
 BASE_FIELDS = {"node", "input", "output", "tokens", "latency_ms", "error"}
 MAX_CHARS = 1500
@@ -83,17 +83,18 @@ def show_trace(trace: list[dict]) -> None:
 graph = get_graph()
 
 def add_upload(file) -> tuple[bool, str]:
-    """Add one uploaded PDF to the index. Returns (worked, message for the user)."""
+    """Add one uploaded PDF or CSV to the index. Returns (worked, message for the user)."""
     name = safe_filename(file.name)
     if name in DOCUMENT_NAMES:
         return False, f"{name}: a document with this name is already loaded"
     try:
         with st.spinner(f"Reading {name}..."):
-            count = add_pdf(get_index(), file.name, file.getvalue())
+            add = add_csv if name.lower().endswith(".csv") else add_pdf
+            count = add(get_index(), file.name, file.getvalue())
     except ValueError as e:
         return False, f"{name}: {e}"
     except Exception as e:
-        return False, f"{name}: could not add it ({e})"
+        return False, f"{name}: could not add it ({str(e)[:200]})"
     return True, f"{name}: added ({count} chunks)"
 
 if "uploads" not in st.session_state:
@@ -101,7 +102,7 @@ if "uploads" not in st.session_state:
 
 with st.sidebar:
     st.header("Documents")
-    files = st.file_uploader("Add PDFs", type="pdf", accept_multiple_files=True, max_upload_size=MAX_UPLOAD_MB)
+    files = st.file_uploader("Add PDFs or CSVs", type=["pdf", "csv"], accept_multiple_files=True, max_upload_size=MAX_UPLOAD_MB)
     for file in files:
         if file.file_id not in st.session_state.uploads:
             st.session_state.uploads[file.file_id] = add_upload(file)
