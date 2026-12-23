@@ -33,14 +33,22 @@ def _check_models() -> None:
         raise RuntimeError(f"Missing Ollama models, run 'ollama pull' for: {', '.join(missing)}")
 
 
-def generate(model: str, system: str, prompt: str, schema=None) -> tuple[str, int | None]:
-    """Return (text, total_tokens). Pass a pydantic model as schema to get JSON back."""
+def generate(model: str, system: str, prompt: str, schema=None, temperature: float = 0.0,
+             top_p: float | None = None, max_tokens: int | None = None) -> tuple[str, int | None]:
+    """Return (text, total_tokens). Pass a pydantic model as schema to get JSON back.
+
+    The app keeps the defaults. The other values are for experiments/parameters.py.
+    """
     body = {
         "model": model,
         "stream": False,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
-        "options": {"temperature": 0, "num_ctx": settings.OLLAMA_CONTEXT},
+        "options": {"temperature": temperature, "num_ctx": settings.OLLAMA_CONTEXT},
     }
+    if top_p is not None:
+        body["options"]["top_p"] = top_p
+    if max_tokens is not None:
+        body["options"]["num_predict"] = max_tokens
     if schema:
         body["format"] = schema.model_json_schema()
     # A second, small model for routing stays on the CPU. On the GPU it pushes the

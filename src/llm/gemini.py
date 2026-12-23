@@ -28,9 +28,14 @@ def _client() -> genai.Client:
     return genai.Client(api_key=settings.GEMINI_API_KEY, http_options=types.HttpOptions(retry_options=retry))
 
 
-def generate(model: str, system: str, prompt: str, schema=None) -> tuple[str, int | None]:
-    """Return (text, total_tokens). Pass a pydantic model as schema to get JSON back."""
-    options = {"system_instruction": system, "temperature": 0.0}
+def generate(model: str, system: str, prompt: str, schema=None, temperature: float = 0.0,
+             top_p: float | None = None, max_tokens: int | None = None) -> tuple[str, int | None]:
+    """Return (text, total_tokens). Pass a pydantic model as schema to get JSON back.
+
+    The app keeps the defaults. The other values are for experiments/parameters.py.
+    """
+    options = {"system_instruction": system, "temperature": temperature,
+               "top_p": top_p, "max_output_tokens": max_tokens}
     if schema:
         options["response_mime_type"] = "application/json"
         options["response_schema"] = schema

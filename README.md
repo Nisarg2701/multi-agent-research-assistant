@@ -41,6 +41,7 @@ src/
     trace.py      the shared trace entry
     nodes/        one file per step
     sources/      document index, web search, long-term memory
+experiments/      parameter experiments, the live injection test and raw results
 tests/            unit and whole-graph tests (no model or network needed)
 data/             PDFs and the saved indexes
 docs/             guide to the CSV upload code (PDF)
@@ -144,6 +145,42 @@ These use a fake model and a fake index, so they need no API key, no Ollama and 
 
 The memory cut-off (`MEMORY_MAX_SCORE` in `src/config.py`) was tuned on Gemini (0.38). The Ollama value (0.5) is a rough guess.
 
+## Experiments
+
+Run on Gemini. Raw results are in `experiments/results/`. The sets are small, so a difference of one or two questions is only a hint.
+
+**Router** (12 labelled questions; three runs each for the small model, one for the large)
+
+| Setting | Correct | Questions with varying output | Median time | Average tokens |
+|---|---|---|---|---|
+| gemini-3.5-flash-lite, temperature 0 (used in the app) | 36/36 | 0/12 | 4.2 s | 460 |
+| gemini-3.5-flash-lite, temperature 0.7 | 35/35 | 0/12 | 3.1 s | 460 |
+| gemini-3.5-flash-lite, temperature 0.7, top_p 0.5 | 36/36 | 0/12 | 4.7 s | 461 |
+| gemini-3.6-flash, temperature 0 | 12/12 | - | 17.7 s | 556 |
+
+One call at temperature 0.7 failed on the rate limit and is left out. Temperature and top_p changed nothing here: the output is a short fixed JSON shape and the questions were clear-cut. The larger model gave the same decisions and took about four times as long, so the small one stays. Times include waiting on a busy free-tier API, so small differences mean nothing.
+
+**Chunk size and top-k** (14 questions; how often the needed text was in the top k chunks, with the average characters sent to the model in brackets)
+
+| Chunk size | Chunks | k=2 | k=4 | k=6 | k=10 |
+|---|---|---|---|---|---|
+| 500 | 84 | 10/14 (866) | 12/14 (1,719) | 13/14 (2,595) | 13/14 (4,386) |
+| 800 | 56 | 9/14 (1,387) | 11/14 (2,659) | 11/14 (3,947) | 12/14 (6,640) |
+| 1600 | 30 | 8/14 (2,596) | 10/14 (4,617) | 10/14 (7,073) | 12/14 (12,254) |
+
+The app uses 800 and 6. In this test 500 and 6 found more with about a third less text. The app has not been changed yet. No setting answered the question that needs facts from two different documents about chunk overlap and critic retries.
+
+**Not run yet:** the answer and critic settings (including max_tokens), and the live prompt injection test.
+
+```powershell
+python -m experiments.parameters answer     # or router, critic, retrieval
+python -m experiments.injection             # attacks in PDFs, a CSV and web pages
+```
+
+They make many model calls and can take several minutes on the free tier.
+
+The offline half of the injection test is in `tests/test_injection.py`. It uses `tests/fixtures/hidden_injection.pdf`, a normal-looking page with a white-on-white instruction, and checks that the instruction reaches the model only inside a `<document>` block.
+
 ## Roadmap
 
 - [x] Agent loop and standalone RAG experiments (see git history)
@@ -151,4 +188,6 @@ The memory cut-off (`MEMORY_MAX_SCORE` in `src/config.py`) was tuned on Gemini (
 - [x] Critic retry loop, chat memory and long-term memory
 - [x] Streamlit UI with PDF and CSV upload and trace view
 - [x] Button to forget uploaded documents and the chat
-- [ ] Experiments and prompt injection test
+- [x] Experiments: router settings, chunk size and top-k
+- [ ] Experiments: answer and critic settings (script ready, not run)
+- [ ] Live prompt injection test (script ready, not run)

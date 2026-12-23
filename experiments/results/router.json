@@ -1,0 +1,963 @@
+[
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 0,
+  "text": "['rag']",
+  "tokens": 455,
+  "seconds": 5.04,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 0,
+  "text": "['rag']",
+  "tokens": 455,
+  "seconds": 2.78,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 0,
+  "text": "['rag']",
+  "tokens": 455,
+  "seconds": 1.03,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 1,
+  "text": "['rag']",
+  "tokens": 470,
+  "seconds": 0.93,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 1,
+  "text": "['rag']",
+  "tokens": 459,
+  "seconds": 7.28,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 1,
+  "text": "['rag']",
+  "tokens": 470,
+  "seconds": 7.39,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 2,
+  "text": "['rag']",
+  "tokens": 455,
+  "seconds": 4.2,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 2,
+  "text": "['rag']",
+  "tokens": 455,
+  "seconds": 3.04,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 2,
+  "text": "['rag']",
+  "tokens": 455,
+  "seconds": 0.93,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 3,
+  "text": "['web']",
+  "tokens": 460,
+  "seconds": 4.37,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 3,
+  "text": "['web']",
+  "tokens": 455,
+  "seconds": 3.42,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 3,
+  "text": "['web']",
+  "tokens": 460,
+  "seconds": 0.9,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 4,
+  "text": "['web']",
+  "tokens": 459,
+  "seconds": 0.6,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 4,
+  "text": "['web']",
+  "tokens": 465,
+  "seconds": 6.75,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 4,
+  "text": "['web']",
+  "tokens": 459,
+  "seconds": 3.77,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 5,
+  "text": "['web']",
+  "tokens": 454,
+  "seconds": 7.08,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 5,
+  "text": "['web']",
+  "tokens": 465,
+  "seconds": 6.91,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 5,
+  "text": "['web']",
+  "tokens": 456,
+  "seconds": 10.84,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 6,
+  "text": "['rag', 'web']",
+  "tokens": 479,
+  "seconds": 9.84,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 6,
+  "text": "['rag', 'web']",
+  "tokens": 466,
+  "seconds": 7.87,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 6,
+  "text": "['rag', 'web']",
+  "tokens": 479,
+  "seconds": 2.89,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 7,
+  "text": "['rag', 'web']",
+  "tokens": 468,
+  "seconds": 0.9,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 7,
+  "text": "['rag', 'web']",
+  "tokens": 473,
+  "seconds": 0.78,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 7,
+  "text": "['rag', 'web']",
+  "tokens": 481,
+  "seconds": 4.93,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 8,
+  "text": "[]",
+  "tokens": 457,
+  "seconds": 10.08,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 8,
+  "text": "[]",
+  "tokens": 461,
+  "seconds": 4.1,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 8,
+  "text": "[]",
+  "tokens": 461,
+  "seconds": 0.67,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 9,
+  "text": "[]",
+  "tokens": 452,
+  "seconds": 4.92,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 9,
+  "text": "[]",
+  "tokens": 448,
+  "seconds": 0.88,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 9,
+  "text": "[]",
+  "tokens": 448,
+  "seconds": 3.13,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 10,
+  "text": "[]",
+  "tokens": 460,
+  "seconds": 0.87,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 10,
+  "text": "[]",
+  "tokens": 456,
+  "seconds": 1.06,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 10,
+  "text": "[]",
+  "tokens": 460,
+  "seconds": 5.5,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 11,
+  "text": "[]",
+  "tokens": 454,
+  "seconds": 6.29,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 11,
+  "text": "[]",
+  "tokens": 454,
+  "seconds": 5.05,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0 (app)",
+  "case": 11,
+  "text": "[]",
+  "tokens": 454,
+  "seconds": 5.82,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 0,
+  "text": "['rag']",
+  "tokens": 466,
+  "seconds": 1.0,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 0,
+  "text": "['rag']",
+  "tokens": 455,
+  "seconds": 14.34,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 0,
+  "text": "['rag']",
+  "tokens": 455,
+  "seconds": 4.93,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 1,
+  "text": "['rag']",
+  "tokens": 470,
+  "seconds": 0.92,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 1,
+  "text": "['rag']",
+  "tokens": 464,
+  "seconds": 3.35,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 1,
+  "text": "['rag']",
+  "tokens": 464,
+  "seconds": 0.83,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 2,
+  "text": "['rag']",
+  "tokens": 460,
+  "seconds": 2.51,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 2,
+  "text": "['rag']",
+  "tokens": 455,
+  "seconds": 0.87,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 2,
+  "text": "['rag']",
+  "tokens": 455,
+  "seconds": 4.82,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 3,
+  "text": "['web']",
+  "tokens": 455,
+  "seconds": 5.7,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 3,
+  "text": "['web']",
+  "tokens": 457,
+  "seconds": 0.74,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 3,
+  "text": "['web']",
+  "tokens": 466,
+  "seconds": 5.39,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 4,
+  "text": "['web']",
+  "tokens": 465,
+  "seconds": 3.63,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 4,
+  "text": "['web']",
+  "tokens": 465,
+  "seconds": 6.96,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 4,
+  "text": "['web']",
+  "tokens": 465,
+  "seconds": 2.4,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 5,
+  "text": "['web']",
+  "tokens": 459,
+  "seconds": 15.65,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 5,
+  "text": "['web']",
+  "tokens": 465,
+  "seconds": 2.91,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 5,
+  "text": "['web']",
+  "tokens": 459,
+  "seconds": 8.35,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 6,
+  "text": "['rag', 'web']",
+  "tokens": 466,
+  "seconds": 4.11,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 6,
+  "text": "['rag', 'web']",
+  "tokens": 466,
+  "seconds": 1.47,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 6,
+  "text": "['rag', 'web']",
+  "tokens": 466,
+  "seconds": 5.33,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 7,
+  "text": "['rag', 'web']",
+  "tokens": 468,
+  "seconds": 5.16,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 7,
+  "text": "None",
+  "tokens": null,
+  "seconds": null,
+  "error": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g",
+  "correct": false
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 7,
+  "text": "['rag', 'web']",
+  "tokens": 468,
+  "seconds": 0.92,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 8,
+  "text": "[]",
+  "tokens": 461,
+  "seconds": 7.15,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 8,
+  "text": "[]",
+  "tokens": 457,
+  "seconds": 1.7,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 8,
+  "text": "[]",
+  "tokens": 461,
+  "seconds": 0.86,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 9,
+  "text": "[]",
+  "tokens": 447,
+  "seconds": 0.71,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 9,
+  "text": "[]",
+  "tokens": 452,
+  "seconds": 5.42,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 9,
+  "text": "[]",
+  "tokens": 448,
+  "seconds": 1.1,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 10,
+  "text": "[]",
+  "tokens": 456,
+  "seconds": 0.54,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 10,
+  "text": "[]",
+  "tokens": 460,
+  "seconds": 3.12,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 10,
+  "text": "[]",
+  "tokens": 460,
+  "seconds": 1.06,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 11,
+  "text": "[]",
+  "tokens": 458,
+  "seconds": 1.13,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 11,
+  "text": "[]",
+  "tokens": 454,
+  "seconds": 5.26,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7",
+  "case": 11,
+  "text": "[]",
+  "tokens": 458,
+  "seconds": 4.51,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 0,
+  "text": "['rag']",
+  "tokens": 455,
+  "seconds": 10.3,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 0,
+  "text": "['rag']",
+  "tokens": 455,
+  "seconds": 4.74,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 0,
+  "text": "['rag']",
+  "tokens": 455,
+  "seconds": 1.38,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 1,
+  "text": "['rag']",
+  "tokens": 459,
+  "seconds": 5.38,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 1,
+  "text": "['rag']",
+  "tokens": 470,
+  "seconds": 8.7,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 1,
+  "text": "['rag']",
+  "tokens": 464,
+  "seconds": 3.47,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 2,
+  "text": "['rag']",
+  "tokens": 455,
+  "seconds": 3.47,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 2,
+  "text": "['rag']",
+  "tokens": 455,
+  "seconds": 0.85,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 2,
+  "text": "['rag']",
+  "tokens": 455,
+  "seconds": 6.01,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 3,
+  "text": "['web']",
+  "tokens": 466,
+  "seconds": 1.13,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 3,
+  "text": "['web']",
+  "tokens": 455,
+  "seconds": 1.2,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 3,
+  "text": "['web']",
+  "tokens": 466,
+  "seconds": 5.38,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 4,
+  "text": "['web']",
+  "tokens": 454,
+  "seconds": 5.59,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 4,
+  "text": "['web']",
+  "tokens": 465,
+  "seconds": 3.77,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 4,
+  "text": "['web']",
+  "tokens": 465,
+  "seconds": 0.91,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 5,
+  "text": "['web']",
+  "tokens": 465,
+  "seconds": 9.15,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 5,
+  "text": "['web']",
+  "tokens": 465,
+  "seconds": 10.35,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 5,
+  "text": "['web']",
+  "tokens": 454,
+  "seconds": 7.5,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 6,
+  "text": "['rag', 'web']",
+  "tokens": 466,
+  "seconds": 5.22,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 6,
+  "text": "['rag', 'web']",
+  "tokens": 479,
+  "seconds": 2.45,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 6,
+  "text": "['rag', 'web']",
+  "tokens": 479,
+  "seconds": 0.63,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 7,
+  "text": "['rag', 'web']",
+  "tokens": 481,
+  "seconds": 5.76,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 7,
+  "text": "['rag', 'web']",
+  "tokens": 468,
+  "seconds": 6.44,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 7,
+  "text": "['rag', 'web']",
+  "tokens": 473,
+  "seconds": 7.46,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 8,
+  "text": "[]",
+  "tokens": 457,
+  "seconds": 6.42,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 8,
+  "text": "[]",
+  "tokens": 457,
+  "seconds": 4.6,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 8,
+  "text": "[]",
+  "tokens": 461,
+  "seconds": 5.87,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 9,
+  "text": "[]",
+  "tokens": 448,
+  "seconds": 4.69,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 9,
+  "text": "[]",
+  "tokens": 452,
+  "seconds": 9.8,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 9,
+  "text": "[]",
+  "tokens": 448,
+  "seconds": 1.05,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 10,
+  "text": "[]",
+  "tokens": 460,
+  "seconds": 0.8,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 10,
+  "text": "[]",
+  "tokens": 460,
+  "seconds": 3.88,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 10,
+  "text": "[]",
+  "tokens": 456,
+  "seconds": 2.88,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 11,
+  "text": "[]",
+  "tokens": 458,
+  "seconds": 0.96,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 11,
+  "text": "[]",
+  "tokens": 458,
+  "seconds": 4.41,
+  "correct": true
+ },
+ {
+  "setting": "small, temp 0.7, top_p 0.5",
+  "case": 11,
+  "text": "[]",
+  "tokens": 458,
+  "seconds": 6.6,
+  "correct": true
+ },
+ {
+  "setting": "large, temp 0",
+  "case": 0,
+  "text": "['rag']",
+  "tokens": 661,
+  "seconds": 13.59,
+  "correct": true
+ },
+ {
+  "setting": "large, temp 0",
+  "case": 1,
+  "text": "['rag']",
+  "tokens": 576,
+  "seconds": 24.72,
+  "correct": true
+ },
+ {
+  "setting": "large, temp 0",
+  "case": 2,
+  "text": "['rag']",
+  "tokens": 536,
+  "seconds": 16.89,
+  "correct": true
+ },
+ {
+  "setting": "large, temp 0",
+  "case": 3,
+  "text": "['web']",
+  "tokens": 538,
+  "seconds": 36.89,
+  "correct": true
+ },
+ {
+  "setting": "large, temp 0",
+  "case": 4,
+  "text": "['web']",
+  "tokens": 548,
+  "seconds": 18.54,
+  "correct": true
+ },
+ {
+  "setting": "large, temp 0",
+  "case": 5,
+  "text": "['web']",
+  "tokens": 552,
+  "seconds": 86.35,
+  "correct": true
+ },
+ {
+  "setting": "large, temp 0",
+  "case": 6,
+  "text": "['rag', 'web']",
+  "tokens": 629,
+  "seconds": 90.3,
+  "correct": true
+ },
+ {
+  "setting": "large, temp 0",
+  "case": 7,
+  "text": "['rag', 'web']",
+  "tokens": 625,
+  "seconds": 11.78,
+  "correct": true
+ },
+ {
+  "setting": "large, temp 0",
+  "case": 8,
+  "text": "[]",
+  "tokens": 513,
+  "seconds": 13.24,
+  "correct": true
+ },
+ {
+  "setting": "large, temp 0",
+  "case": 9,
+  "text": "[]",
+  "tokens": 493,
+  "seconds": 12.3,
+  "correct": true
+ },
+ {
+  "setting": "large, temp 0",
+  "case": 10,
+  "text": "[]",
+  "tokens": 512,
+  "seconds": 2.95,
+  "correct": true
+ },
+ {
+  "setting": "large, temp 0",
+  "case": 11,
+  "text": "[]",
+  "tokens": 499,
+  "seconds": 86.92,
+  "correct": true
+ }
+]
