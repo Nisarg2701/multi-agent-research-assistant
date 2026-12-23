@@ -119,7 +119,7 @@ Press Ctrl+C in the terminal to stop it.
 | PDF | 10 MB, 200 pages, must contain text (no scans) |
 | CSV | 10 MB, 1,000 rows, 50 columns, first row is the header, UTF-8 (in Excel: "CSV UTF-8") |
 
-Uploads are kept in memory and are gone after a restart. For a CSV, the app can answer questions about single rows and about whole-column counts, totals and averages, but not totals for part of a table, such as one region. The app runs with long-term memory off.
+Uploads are kept in memory and are gone after a restart. **Forget uploads and chat** in the sidebar removes them right away and starts a new chat; the built-in PDFs stay. For a CSV, the app can answer questions about single rows and about whole-column counts, totals and averages, but not totals for part of a table, such as one region. The app runs with long-term memory off.
 
 ### The command line
 
@@ -140,7 +140,7 @@ Each embedding model gets its own index folder under `data/`, built on the first
 python -m pytest
 ```
 
-These use a fake model and a fake index, so they need no API key, no Ollama and no network. They cover PDF and CSV uploads, document search, citations, the retry limit, evidence merging, failed answers, chat summary, long-term memory rules, the web retry and the trace shape. They do not cover the real models or ChromaDB itself; `python -m src.app` does that.
+These use a fake model and a fake index, so they need no API key, no Ollama and no network. They cover PDF and CSV uploads, the forget button, document search, citations, the retry limit, evidence merging, failed answers, chat summary, long-term memory rules, the web retry and the trace shape. They do not cover the real models or ChromaDB itself; `python -m src.app` does that.
 
 The memory cut-off (`MEMORY_MAX_SCORE` in `src/config.py`) was tuned on Gemini (0.38). The Ollama value (0.5) is a rough guess.
 
@@ -150,5 +150,5 @@ The memory cut-off (`MEMORY_MAX_SCORE` in `src/config.py`) was tuned on Gemini (
 - [x] LangGraph graph: router, RAG, web and answer
 - [x] Critic retry loop, chat memory and long-term memory
 - [x] Streamlit UI with PDF and CSV upload and trace view
-- [ ] Button to forget uploaded documents
+- [x] Button to forget uploaded documents and the chat
 - [ ] Experiments and prompt injection test

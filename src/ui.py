@@ -7,7 +7,9 @@ import streamlit as st
 from src.formatting import number_citations, reference_markdown, web_titles
 from src.graph.graph import build_graph
 
-from src.graph.sources.documents import DOCUMENT_NAMES, MAX_UPLOAD_MB, add_csv, add_pdf, load_or_build_index, safe_filename
+from src.graph.sources.documents import (
+    DOCUMENT_NAMES, MAX_UPLOAD_MB, add_csv, add_pdf, forget_upload_names, load_or_build_index, safe_filename,
+)
 
 BASE_FIELDS = {"node", "input", "output", "tokens", "latency_ms", "error"}
 MAX_CHARS = 1500
@@ -80,6 +82,28 @@ def show_trace(trace: list[dict]) -> None:
             with tab:
                 show_step(entry)
 
+def forget() -> None:
+    """Forget the uploaded documents and the chat. Runs before the page is drawn again.
+
+    The chat has to go too: earlier answers can quote a forgotten file, and the graph
+    feeds them back to the model. Clearing the caches drops the index holding the uploads
+    and the graph holding the chat memory; both are then loaded fresh from the saved index.
+    """
+    get_index.clear()
+    get_graph.clear()
+    forget_upload_names()
+    st.session_state.uploads = {}
+    st.session_state.messages = []
+    st.session_state.thread_id = str(uuid4())
+    st.session_state.round += 1  # a new key gives an empty uploader, or it would add its files again
+    st.toast("Uploaded documents and chat forgotten.")
+
+if "thread_id" not in st.session_state:
+    st.session_state.thread_id = str(uuid4())
+    st.session_state.messages = []
+    st.session_state.uploads = {}
+    st.session_state.round = 0
+
 graph = get_graph()
 
 def add_upload(file) -> tuple[bool, str]:
@@ -97,22 +121,19 @@ def add_upload(file) -> tuple[bool, str]:
         return False, f"{name}: could not add it ({str(e)[:200]})"
     return True, f"{name}: added ({count} chunks)"
 
-if "uploads" not in st.session_state:
-    st.session_state.uploads = {}
-
 with st.sidebar:
     st.header("Documents")
-    files = st.file_uploader("Add PDFs or CSVs", type=["pdf", "csv"], accept_multiple_files=True, max_upload_size=MAX_UPLOAD_MB)
+    files = st.file_uploader("Add PDFs or CSVs", type=["pdf", "csv"], accept_multiple_files=True,
+                             max_upload_size=MAX_UPLOAD_MB, key=f"uploader-{st.session_state.round}")
     for file in files:
         if file.file_id not in st.session_state.uploads:
             st.session_state.uploads[file.file_id] = add_upload(file)
         worked, message = st.session_state.uploads[file.file_id]
         (st.success if worked else st.error)(message)
     st.caption("Loaded: " + ", ".join(DOCUMENT_NAMES))
-
-if "thread_id" not in st.session_state:
-    st.session_state.thread_id = str(uuid4())
-    st.session_state.messages = []
+    with st.popover("Forget uploads and chat", icon=":material/delete:", key=f"forget-{st.session_state.round}"):
+        st.write("This removes every uploaded document and clears this chat. The built-in PDFs stay.")
+        st.button("Forget them", type="primary", on_click=forget, key="forget-confirm")
 
 for message in st.session_state.messages:
     with st.chat_message(message["role"]):

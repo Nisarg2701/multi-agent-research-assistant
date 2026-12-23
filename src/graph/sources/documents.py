@@ -34,7 +34,16 @@ def safe_filename(name: str) -> str:
     """
     return re.sub(r"[^\w .&()-]", "", name).strip()[:80] or "file"
 
-DOCUMENT_NAMES = [safe_filename(path.name) for path in PDF_FILES]
+BUILT_IN_NAMES = [safe_filename(path.name) for path in PDF_FILES]
+DOCUMENT_NAMES = list(BUILT_IN_NAMES)  # what the router is told about: built-in PDFs, then uploads
+
+
+def forget_upload_names() -> None:
+    """List only the built-in PDFs again. The caller must also drop the index holding the uploads.
+
+    The list is changed in place, because the router and the UI hold on to this same list.
+    """
+    DOCUMENT_NAMES[:] = BUILT_IN_NAMES
 
 
 def _number(text: str) -> float | None:
